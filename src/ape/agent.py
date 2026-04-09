@@ -95,7 +95,7 @@ def run_agent(user_input: str, auto_mode: bool = False) -> None:
                             "tool": "shell",
                             "command": command,
                             "exit_code": -1,
-                            "stdout": "用户取消执行命令",
+                            "stdout": "User cancelled command execution",
                             "stderr": "",
                         }
                     )
@@ -151,16 +151,22 @@ def run_fix(auto_mode: bool = False) -> None:
     last_failed = get_last_failed_command()
 
     if not last_failed:
-        console.print("没有找到失败的命令。")
+        console.print("No failed command found.")
         return
 
     cmd = last_failed.get("cmd", "")
     exit_code = last_failed.get("exit_code", 1)
     cwd = last_failed.get("cwd", os.getcwd())
 
-    console.print(f"检测到上一条失败的命令: {cmd} (exit code: {exit_code})")
+    console.print(f"Last failed command detected: {cmd} (exit code: {exit_code})")
 
     # Build fix request
-    fix_prompt = f"请帮我修复上一条失败的命令。命令是: {cmd}\n工作目录: {cwd}\n退出码: {exit_code}\n\n请分析原因并执行修复命令。"
+    fix_prompt = (
+        f"Please help me fix the last failed command.\n"
+        f"Command: {cmd}\n"
+        f"Working directory: {cwd}\n"
+        f"Exit code: {exit_code}\n\n"
+        f"Please analyse the cause and execute the fix."
+    )
 
     run_agent(fix_prompt, auto_mode)

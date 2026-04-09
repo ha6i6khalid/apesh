@@ -14,21 +14,21 @@ load_dotenv()
 
 __version__ = "0.0.1"
 
-config_app = typer.Typer(help="管理配置")
+config_app = typer.Typer(help="Manage configuration")
 
 
 # --- config subcommands ---
 
 @config_app.command("show")
 def config_show() -> None:
-    """显示当前配置"""
+    """Show current config"""
     from .config import get_config
     from .console import console
 
     cfg = get_config()
     display = cfg.to_display_dict()
 
-    table = Table(title="apesh 配置")
+    table = Table(title="apesh config")
     table.add_column("Key", style="cyan")
     table.add_column("Value")
     for k, v in display.items():
@@ -38,38 +38,38 @@ def config_show() -> None:
 
 @config_app.command("api_key")
 def config_api_key(value: str = typer.Argument(..., help="API key value")) -> None:
-    """设置 API Key"""
+    """Set API key"""
     from .config import get_config
     from .console import console
 
     cfg = get_config()
     cfg.api_key = value
     cfg.save()
-    console.print("[success]api_key 已更新[/success]")
+    console.print("[success]api_key updated[/success]")
 
 
 @config_app.command("api_base")
 def config_api_base(value: str = typer.Argument(..., help="API base URL")) -> None:
-    """设置 API Base URL"""
+    """Set API base URL"""
     from .config import get_config
     from .console import console
 
     cfg = get_config()
     cfg.base_url = value
     cfg.save()
-    console.print("[success]base_url 已更新[/success]")
+    console.print("[success]base_url updated[/success]")
 
 
 @config_app.command("model")
 def config_model(value: str = typer.Argument(..., help="Model name")) -> None:
-    """设置模型"""
+    """Set model"""
     from .config import get_config
     from .console import console
 
     cfg = get_config()
     cfg.model = value
     cfg.save()
-    console.print("[success]model 已更新[/success]")
+    console.print("[success]model updated[/success]")
 
 
 # --- helper functions ---
@@ -91,7 +91,7 @@ def run_new_command() -> None:
     from .session import create_new_session
     from .console import console
     session_id = create_new_session()
-    console.print(f"新 Session 已创建: {session_id}")
+    console.print(f"New session created: {session_id}")
 
 
 def run_init_command() -> None:
@@ -99,10 +99,10 @@ def run_init_command() -> None:
     from .console import console
     success, message = install_hook()
     if success:
-        console.print(f"[success]✅ {message}[/success]")
+        console.print(f"[success]{message}[/success]")
     else:
         from .console import err_console
-        err_console.print(f"[error]❌ {message}[/error]")
+        err_console.print(f"[error]{message}[/error]")
         sys.exit(1)
 
 
@@ -111,10 +111,10 @@ def run_uninit_command() -> None:
     from .console import console
     success, message = uninstall_hook()
     if success:
-        console.print(f"[success]✅ {message}[/success]")
+        console.print(f"[success]{message}[/success]")
     else:
         from .console import err_console
-        err_console.print(f"[error]❌ {message}[/error]")
+        err_console.print(f"[error]{message}[/error]")
         sys.exit(1)
 
 
@@ -155,7 +155,7 @@ def main() -> None:
             "  --help     Show this message and exit\n"
             "\n"
             "Commands:\n"
-            "  config     管理配置 (show | api_key | api_base | model)\n"
+            "  config     Manage configuration (show | api_key | api_base | model)\n"
         )
         return
 

@@ -46,11 +46,11 @@ def confirm_command(command: str, auto_mode: bool = False) -> bool:
 
     # Show command
     if high_risk:
-        console.print(f"\n   [warning]⚠️  HIGH RISK:[/warning] [command]$ {command}[/command]")
+        console.print(f"\n   [warning][!] HIGH RISK:[/warning] [command]$ {command}[/command]")
     else:
         console.print(f"\n   [command]$ {command}[/command]")
 
-    console.print("\n   [Enter 确认 / n 或 Esc 取消] ", end="")
+    console.print("\n   [Enter to confirm / n or Esc to cancel] ", end="")
 
     try:
         # Use raw terminal input to detect single keypress
@@ -67,11 +67,11 @@ def confirm_command(command: str, auto_mode: bool = False) -> bool:
             console.print()  # Newline after keypress
             return True
         elif ch in ("n", "N", "\x1b"):  # n, N, or Esc
-            console.print("\n已取消")
+            console.print("\nCancelled")
             return False
         else:
-            console.print("\n已取消")
+            console.print("\nCancelled")
             return False
     except (EOFError, KeyboardInterrupt):
-        console.print("\n取消")
+        console.print("\nCancelled")
         return False

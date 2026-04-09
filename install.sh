@@ -30,4 +30,4 @@ echo "Installing apesh..."
 uv tool install --python 3.12 apesh
 
 echo ""
-echo "✅ Installed! Run 'ape init' to set up shell hook, then 'ape --help' to get started."
+echo "Installed! Run 'ape init' to set up shell hook, then 'ape --help' to get started."
